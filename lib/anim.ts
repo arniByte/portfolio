@@ -32,9 +32,11 @@ export const getLenis = (): Lenis | undefined =>
 export function scrollToId(id: string): void {
   const target = document.getElementById(id);
   if (!target) return;
+  // stop just above the section so the fixed nav never covers its header
+  const navH = 72;
   const lenis = getLenis();
   if (lenis) {
-    lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+    lenis.scrollTo(target, { offset: id === "top" ? 0 : -navH, duration: 1.4 });
   } else {
     target.scrollIntoView({ behavior: "smooth" });
   }

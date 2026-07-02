@@ -1,0 +1,42 @@
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  animation: grainShift 0.6s steps(1, end) infinite;
+}
+
+/* 8 discrete jumps around the tile per loop — cheap analog flicker */
+@keyframes grainShift {
+  0% {
+    background-position: 0 0;
+  }
+  12.5% {
+    background-position: -32px 16px;
+  }
+  25% {
+    background-position: 48px -48px;
+  }
+  37.5% {
+    background-position: -16px 64px;
+  }
+  50% {
+    background-position: 64px 32px;
+  }
+  62.5% {
+    background-position: -48px -16px;
+  }
+  75% {
+    background-position: 16px -80px;
+  }
+  87.5% {
+    background-position: -64px 48px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}

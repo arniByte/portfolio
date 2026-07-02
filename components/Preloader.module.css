@@ -1,0 +1,150 @@
+/* ────────────────────────────────────────────────────────────
+   PRELOADER — pixel-mosaic boot screen
+   ──────────────────────────────────────────────────────────── */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* mosaic backdrop — the "background" is really these blocks */
+.blocks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+}
+
+.block {
+  background: var(--bg);
+  /* slight overscan hides subpixel seams between grid cells */
+  transform: scale(1.02);
+  will-change: transform, opacity;
+}
+
+/* ── HUD corners ── */
+
+.topLeft {
+  position: absolute;
+  z-index: 2;
+  top: var(--gutter);
+  left: var(--gutter);
+}
+
+.topRight {
+  position: absolute;
+  z-index: 2;
+  top: var(--gutter);
+  right: var(--gutter);
+  letter-spacing: 0.35em;
+  color: var(--ink-dim);
+}
+
+.center {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ink-faint);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.bottomRight {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: var(--gutter);
+}
+
+.flicker {
+  display: inline-block;
+  letter-spacing: 0.3em;
+}
+
+/* ── counter + progress ── */
+
+.bottomLeft {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vw, 16px);
+}
+
+.counterRow {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.8vw, 22px);
+}
+
+.square {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  margin-bottom: clamp(8px, 1.4vw, 16px);
+}
+
+.counter {
+  font-size: clamp(80px, 16vw, 200px);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.track {
+  position: relative;
+  width: clamp(180px, 32vw, 440px);
+  height: 1px;
+  background: var(--line);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  width: clamp(180px, 32vw, 440px);
+}
+
+/* ── responsive ── */
+
+@media (max-width: 768px) {
+  .center {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bottomLeft {
+    gap: 8px;
+  }
+
+  .square {
+    width: 7px;
+    height: 7px;
+  }
+
+  .track,
+  .meta {
+    width: min(58vw, 220px);
+  }
+}

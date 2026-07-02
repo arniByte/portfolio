@@ -179,6 +179,12 @@ html {
   padding: calc(var(--gutter) * 2) var(--gutter);
 }
 
+/* native anchor fallback (no-JS): keep section headers clear of the fixed nav */
+section[id],
+footer[id] {
+  scroll-margin-top: var(--nav-h);
+}
+
 .hairline {
   border: 0;
   border-top: 1px solid var(--line);

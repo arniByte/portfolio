@@ -1,0 +1,264 @@
+/* ────────────────────────────────────────────────────────────
+   HERO — layers: dither field (1) · ghost word (2) · foreground (3)
+   ──────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  padding: var(--gutter);
+  display: flex;
+  background: var(--bg);
+}
+
+/* background canvas layer (DitherField fills the section) */
+.dither {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ────────────────────────────────────────────────────────────
+   GHOST WORD — huge outline type, cropped offscreen
+   ──────────────────────────────────────────────────────────── */
+.ghost {
+  position: absolute;
+  left: -14vw;
+  bottom: -0.14em;
+  z-index: 2;
+  font-size: clamp(200px, 28vw, 620px);
+  line-height: 0.8;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* ────────────────────────────────────────────────────────────
+   FOREGROUND — content layer (h1 stack + corners + crosses)
+   ──────────────────────────────────────────────────────────── */
+.foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+/* ── h1 stack, lower third ─────────────────────────────────── */
+.stack {
+  margin-bottom: clamp(56px, 9vh, 120px);
+  max-width: 100%;
+}
+
+.tagline {
+  display: block;
+  margin-bottom: clamp(14px, 2.4vh, 28px);
+  max-width: 52ch;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-weight: 800; /* inner .display re-asserts; keeps h1 sane unstyled */
+}
+
+/* overflow mask per line — padding gives glyphs clip headroom,
+   negative margin keeps the tight .display leading intact */
+.lineMask {
+  display: block;
+  overflow: clip;
+  padding: 0.09em 0.04em;
+  margin: -0.09em -0.04em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.sizeName {
+  font-size: clamp(96px, 19vw, 300px);
+}
+
+.sizeRole {
+  font-size: clamp(30px, 4.6vw, 68px);
+}
+
+.lineName {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.09em;
+}
+
+/* accent square beside the name */
+.square {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.14em;
+  background: var(--accent);
+}
+
+/* ── corner micro-labels ───────────────────────────────────── */
+.corner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.cornerTr {
+  top: max(var(--gutter), calc(var(--nav-h) + 18px));
+  right: var(--gutter);
+}
+
+.cornerBl {
+  bottom: var(--gutter);
+  left: var(--gutter);
+  gap: 16px;
+}
+
+.cornerBr {
+  bottom: var(--gutter);
+  right: var(--gutter);
+}
+
+.cornerRight {
+  top: 50%;
+  right: calc(var(--gutter) / 3);
+  transform: translateY(-50%);
+}
+
+.jpText {
+  letter-spacing: 0.2em;
+}
+
+.sep {
+  color: var(--ink-faint);
+}
+
+/* pulsing live dot — square, no radius */
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  animation: heroPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  display: inline-block;
+  font-family: var(--font-plex), monospace;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink);
+  will-change: transform;
+}
+
+.vertText {
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: none;
+}
+
+/* ── faint grid-intersection crosses ───────────────────────── */
+.cross {
+  position: absolute;
+  font-family: var(--font-plex), monospace;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink-faint);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.crossTl {
+  top: 25%;
+  left: 25%;
+}
+
+.crossTr {
+  top: 25%;
+  left: 75%;
+}
+
+.crossBl {
+  top: 75%;
+  left: 25%;
+}
+
+.crossBr {
+  top: 75%;
+  left: 75%;
+}
+
+/* ────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ──────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .ghost {
+    font-size: clamp(180px, 32vw, 420px);
+  }
+
+  .stack {
+    margin-bottom: clamp(64px, 10vh, 110px);
+  }
+}
+
+@media (max-width: 768px) {
+  .sizeName {
+    font-size: clamp(72px, 20vw, 120px);
+  }
+
+  .sizeRole {
+    font-size: clamp(22px, 6vw, 36px);
+  }
+
+  .ghost {
+    font-size: 40vw;
+    opacity: 0.55;
+    left: -10vw;
+  }
+
+  .tagline {
+    max-width: 34ch;
+  }
+
+  /* simplify corners: keep availability, clock, scroll cue */
+  .cornerRight,
+  .cross,
+  .location {
+    display: none;
+  }
+
+  .stack {
+    margin-bottom: clamp(56px, 9vh, 88px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}

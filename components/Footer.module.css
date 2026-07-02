@@ -1,0 +1,317 @@
+/* ────────────────────────────────────────────────────────────
+   FOOTER — contact finale
+   ──────────────────────────────────────────────────────────── */
+
+.footer {
+  position: relative;
+  overflow: clip;
+  background: var(--bg);
+  padding: max(14vh, 96px) var(--gutter) 0;
+}
+
+/* everything sits above the ghost watermark (section-local z < 100) */
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── ghost watermark ──────────────────────────────────────── */
+.ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.16em;
+  z-index: 0;
+  font-size: 30vw;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ghostText {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-faint);
+  opacity: 0.55;
+}
+
+/* ── header row ───────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(32px, 6vh, 72px);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.headerRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jpDim {
+  color: var(--ink-dim);
+}
+
+/* pulsing availability dot — square, per aesthetic (no radius) */
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ── giant headline ───────────────────────────────────────── */
+.headline {
+  font-size: clamp(56px, 12.5vw, 200px);
+  margin-bottom: clamp(48px, 9vh, 104px);
+}
+
+.headlineVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* clip mask for the rise-in; padding + negative margin give the
+   glyphs (apostrophe, stroke) room without changing the leading */
+.lineMask {
+  display: block;
+  overflow: clip;
+  padding: 0.09em 0.05em;
+  margin: -0.09em -0.05em;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.lineOutline {
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.012em, 2.5px) var(--ink-faint);
+}
+
+.char {
+  display: inline-block;
+}
+
+/* tiny accent full-stop after TOGETHER */
+.endSq {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.09em;
+  margin-left: 0.07em;
+  background: var(--accent);
+}
+
+/* ── email CTA ────────────────────────────────────────────── */
+.ctaWrap {
+  margin-bottom: clamp(56px, 11vh, 128px);
+}
+
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding: 18px clamp(18px, 3vw, 44px);
+  border: 1px solid var(--line);
+  overflow: clip;
+  will-change: transform;
+}
+
+/* ink sweep — rises from the bottom edge */
+.ctaBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.cta:hover .ctaBg,
+.cta:focus-visible .ctaBg {
+  transform: translateY(0);
+}
+
+.ctaRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  color: var(--ink);
+  transition: color 0.45s var(--ease-expo);
+}
+
+.cta:hover .ctaRow,
+.cta:focus-visible .ctaRow {
+  color: var(--bg);
+}
+
+.ctaText {
+  font-size: clamp(20px, 3vw, 40px);
+  overflow-wrap: anywhere;
+}
+
+.ctaArrow {
+  font-size: clamp(20px, 2.4vw, 34px);
+  line-height: 1;
+  color: var(--accent);
+  transition: color 0.45s var(--ease-expo), transform 0.45s var(--ease-expo);
+}
+
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  color: var(--bg);
+  transform: translate(0.12em, -0.12em);
+}
+
+/* ── lower grid ───────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  gap: clamp(28px, 4vw, 72px);
+  border-top: 1px solid var(--line);
+  padding: clamp(32px, 6vh, 64px) 0;
+}
+
+.col {
+  min-width: 0;
+}
+
+.colEnd {
+  justify-self: end;
+  text-align: right;
+}
+
+.colHead {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--ink-faint);
+}
+
+.socialList {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  transition: color 0.25s var(--ease-out);
+}
+
+.socialLink:hover {
+  color: var(--ink);
+}
+
+.socialArrow {
+  color: var(--ink-faint);
+  transition: color 0.25s var(--ease-out);
+}
+
+.socialLink:hover .socialArrow {
+  color: var(--accent);
+}
+
+.metaList {
+  display: grid;
+  gap: 10px;
+}
+
+.metaKey {
+  color: var(--ink-faint);
+}
+
+.topBtn {
+  padding: 10px 0;
+  transition: color 0.25s var(--ease-out);
+}
+
+.topBtn:hover {
+  color: var(--accent);
+}
+
+/* ── credits bar ──────────────────────────────────────────── */
+.credits {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 22px 0 26px;
+}
+
+.creditsMid {
+  color: var(--ink-faint);
+}
+
+/* ── responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 1fr auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding-top: max(12vh, 80px);
+  }
+
+  /* TOGETHER (8 expanded chars) must fit a 390px viewport */
+  .headline {
+    font-size: clamp(36px, 11vw, 200px);
+  }
+
+  .cta {
+    min-height: 72px;
+  }
+
+  .ctaText {
+    font-size: clamp(15px, 4.4vw, 40px);
+    white-space: nowrap;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .colEnd {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .credits {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
